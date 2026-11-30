@@ -1,24 +1,20 @@
-# Day 3 – Drive Ready OPC
+# Day 3 — EventNest AI Agent and CSV Evaluation
 
-## AutoMate AI: Dealership Assistant
-A basic LangChain agent for handling used-car enquiries, qualifying leads and preparing customer reply drafts.
+## Objective
+Build a basic event-equipment enquiry agent, test it with a CSV file and maintain a short conversation history.
 
-## Concepts practiced
-- Creating an agent using `create_agent`
-- Selecting Gemini or OpenAI as the model provider
-- Retaining eight recent conversation turns
-- Reading test questions using Pandas
-- Evaluating answers against groups of expected keywords
-- Reporting PASS, REVIEW and ERROR results
+## Topics
+- `create_agent` with Gemini or OpenAI
+- Memory using recent user and assistant turns
+- Pandas test-case loading
+- Simple keyword-group evaluation with PASS, REVIEW and ERROR results
+- Preparing drafts for staff review without inventing rental availability
 
-## Execution
-1. In Google Colab run `%pip install -U langchain langchain-google-genai langchain-openai pandas`.
-2. Configure `GOOGLE_API_KEY` or `OPENAI_API_KEY` in Colab Secrets and enable access.
-3. Upload `task.py` and `test.csv` to the same directory.
-4. Select the provider in `task.py`. Adjust the model ID if required by your account.
-5. Run `%run task.py`. Enter `reset` to clear memory or `exit` to stop.
+## Run in Colab
+1. Install `langchain langchain-google-genai langchain-openai pandas`.
+2. Configure `GOOGLE_API_KEY` or `OPENAI_API_KEY` in Colab Secrets.
+3. Keep `task.py` and `test.csv` together.
+4. Select `PROVIDER` in `task.py`, then execute `%run task.py`.
+5. Use `reset` to clear chat memory or `exit` to stop.
 
-## Evaluation
-Each semicolon-separated group must match at least one alternative separated by `|`. Keyword matching is a basic check, not proof of factual correctness. Test cases run independently of chat history.
-
-No external inventory, CRM or messaging tools are connected. Replies are drafts only.
+The CSV's `expected_groups` use semicolons between required groups and `|` between alternatives. Keyword scores are a rough check, not proof of correct or safe answers. No rental database or messaging integration is connected.

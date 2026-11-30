@@ -1,17 +1,16 @@
-# Day 2 – Drive Ready OPC
+# Day 2 — EventNest AI Equipment Adviser
 
-## AutoMate AI
-An English-language automotive assistant built using Groq and LangChain.
+## Objective
+Practice few-shot prompting, structured JSON output, Python functions, decorators, LangChain tools and short conversational memory.
 
-## Concepts practiced
-- Few-shot classification of automotive enquiries
-- Extracting enquiry details into JSON
-- Python functions, docstrings, dictionaries and decorators
-- Creating and invoking a LangChain tool
-- Maintaining the latest eight conversation turns
-- Resetting and exiting an interactive chat
+## Demonstrations
+1. Classify equipment enquiries as `recommendation`, `comparison`, `setup`, `safety` or `other`.
+2. Extract budget, equipment, date and venue details into JSON.
+3. Calculate a quantity-based total using a helper function.
+4. Demonstrate a logging decorator and an `equipment_guide` tool.
+5. Run a chat assistant that retains the last eight exchanges.
 
-## Execution
-In Google Colab, install `langchain` and `langchain-groq` using `%pip install -U langchain langchain-groq`. Add `GROQ_API_KEY` to Colab Secrets and enable access. Upload `task.py` and execute `%run task.py`.
+## Setup
+In Colab run `%pip install -U langchain langchain-groq`. Set `GROQ_API_KEY` under Colab Secrets, enable notebook access, upload `task.py`, and run `%run task.py`.
 
-The vehicle guide is demonstrated separately; it is not automatically called by the chat model. The assistant has no live pricing or inventory access.
+`equipment_guide` is invoked directly in the demo and is not automatically called by the chat model. The assistant has no live stock, rates or confirmed bookings.

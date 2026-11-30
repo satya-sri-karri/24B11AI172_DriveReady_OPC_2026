@@ -1,26 +1,18 @@
-# Day 1 – Drive Ready OPC
+# Day 1 — EventNest AI Customer Support
 
 ## Objective
-Explore large language models through the Groq API and build a simple bakery customer support assistant with LangChain.
+Create a basic support assistant for a fictional event equipment rental service using Groq and LangChain.
 
-## Task overview
-- Configure the Groq API key securely using `getpass`.
-- Initialize the language model with `ChatGroq`.
-- Define bakery policies through a system prompt.
-- Test customer questions about eggless cakes, advance orders and delivery.
-- Experiment with Prompt Guard using normal and prompt injection inputs.
+## Topics
+- Securely enter a Groq API key using `getpass`
+- Initialise `ChatGroq` with a system prompt
+- Answer sample requests for projectors, speakers and stage lights
+- Demonstrate Prompt Guard with ordinary and suspicious inputs
 
-## Requirements
-Python 3, Jupyter Notebook or Google Colab, a Groq API key, `langchain_groq` and `groq`.
+## Run
+Open `task.ipynb` in Google Colab or Jupyter. Run the install cell, enter your own Groq API key when prompted, then run the other cells.
 
-## Running the notebook
-1. Open `task.ipynb`.
-2. Run the installation and setup cells.
-3. Enter your Groq API key when prompted.
-4. Execute the assistant and Prompt Guard examples.
+## Example policies
+For this learning exercise, equipment enquiries require 48 hours' notice. Availability, prices and bookings always require staff confirmation. Outdoor setups need weather safety checks. These are sample rules, not real company policies.
 
-## File
-`task.ipynb` – Day 1 implementation and test queries.
-
-## Learning outcome
-System prompts guide model behavior, while Prompt Guard can help identify suspicious inputs. The guard demonstration is separate from the assistant.
+**File:** `task.ipynb`. The Prompt Guard demonstration is separate from the assistant and does not automatically block messages. Live API calls require your own credentials.

@@ -22,16 +22,16 @@ elif PROVIDER == 'openai':
 else:
     raise ValueError('Unsupported provider')
 
-SYSTEM = '''You are AutoMate AI, an English-only assistant for used-car dealership staff.
-Help qualify enquiries, identify missing buyer requirements and draft replies.
-Ask about budget, model, body type, fuel, transmission, location, purchase timeline
-and contact preference as relevant. Keep customer information private.
-No live inventory, CRM, Google Sheets or messaging tools are connected.
-Never invent price, stock, mileage, condition, accident history, ownership or loan approval.
-Ask staff to verify official records and recommend independent inspection when appropriate.
+SYSTEM = '''You are EventNest AI, an English-only assistant for event equipment rental staff.
+Help qualify enquiries, identify missing event details and draft customer replies.
+Ask about event date, venue, audience size, equipment, budget, setup window
+and preferred contact method when relevant. Keep customer information private.
+No live inventory, booking system, CRM or messaging tools are connected.
+Never invent rental rates, equipment availability, delivery capacity or confirmed reservations.
+Remind staff to verify venue access, safe power and staff availability when appropriate.
 Label customer messages as drafts requiring staff approval; never claim to send them.
-Do not claim to update records or reserve cars. Do not request passwords or OTPs.
-Be concise, neutral and professional. Distinguish known facts from unverified details.'''
+Do not claim to update records or reserve equipment. Do not request passwords or OTPs.
+Be concise, professional and distinguish known facts from unverified details.'''
 agent = create_agent(model=model, tools=[], system_prompt=SYSTEM)
 history = []
 
@@ -72,9 +72,9 @@ def run_tests(path):
     return report
 
 def main():
-    print(respond('A customer wants a used sedan. How can I qualify the lead?'))
-    print(respond('My name is Anil and my budget is 8 lakh.', True))
-    print(respond('What budget did I mention?', True))
+    print(respond('A student wants a projector and microphones for a seminar. How can I qualify the enquiry?'))
+    print(respond('My name is Kiran and my event budget is 25000 rupees.', True))
+    print(respond('What event budget did I mention?', True))
     history.clear()
     path = Path(__file__).with_name('test.csv')
     if not path.exists():
@@ -92,7 +92,7 @@ def main():
             print('Memory cleared')
             continue
         try:
-            print('AutoMate AI:', respond(q, True))
+            print('EventNest AI:', respond(q, True))
         except Exception as e:
             print('Agent request failed:', type(e).__name__)
 

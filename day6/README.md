@@ -1,38 +1,26 @@
-# Day 6 — AutoMate AI Multi-Route Agent with LangGraph
+# Day 6 — EventNest AI LangGraph Routing
 
 ## Objective
-Route customer enquiries to the right specialist using a LangGraph workflow.
+Implement a LangGraph workflow that routes event-equipment questions to three specialists.
 
-## Features
-1. An LLM-based classifier categorises each message as `inventory`, `faq`, or `other`.
-2. The inventory node searches a local CSV (only rows marked `AVAILABLE`).
-3. The FAQ node uses a small set of approved dealership reference notes.
-4. The general node handles greetings and general automotive questions.
-5. The graph returns a reply, the selected route, and source information.
+## Graph
+- `classify` uses structured LLM output to choose `inventory`, `faq` or `other`.
+- `inventory` reads available equipment from a CSV and filters category, daily price and requested quantity.
+- `faq` answers example booking, safety and rental policy questions.
+- `other` handles general event planning and greetings.
 
-## Project files
-- `task.py`: classification, graph nodes, routing and interactive chat
-- `inventory_template.csv`: blank inventory sheet with required columns
-- `test.csv`: example questions with expected route and behaviour
-- `README.md`: setup and usage guide
+The graph uses `StateGraph`, `START`, `END`, conditional edges and typed state. It returns an answer with its chosen route and source label.
 
-## Running the task
-Install `langgraph`, `langchain-groq`, and `pydantic` in Python/Colab:
-```bash
-pip install -U langgraph langchain-groq pydantic
-```
-Set your `GROQ_API_KEY` as an environment variable (or use Colab Secrets).
-Keep `inventory_template.csv` beside `task.py` and run `python task.py`.
-In Colab, upload both files and run `%run task.py`.
-Type `exit` to end the session.
+## Files
+- `task.py` — workflow and interactive console
+- `inventory_template.csv` — empty equipment inventory template
+- `test.csv` — test questions and expected routes
+- `README.md` — these instructions
 
-## Inventory schema
-`vehicle_id,make,model,variant,year,asking_price_inr,fuel_type,transmission,body_type,odometer_km,location,status,last_verified_at`
+## Setup
+Install `langgraph langchain-groq pydantic`. Set `GROQ_API_KEY` as an environment variable or in Colab Secrets. Place both Python and inventory files together and run `python task.py` (or `%run task.py` in Colab).
 
-The CSV is intentionally empty. Add fictional practice records or authorised real inventory. A missing or empty file must not result in fabricated stock.
+Inventory columns:
+`item_id,category,item_name,daily_rate_inr,quantity_available,location,status,last_verified_at`.
 
-## Learning outcomes
-Explore explicit routing with `StateGraph`, `START`, `END`, conditional edges, typed state, and three specialist nodes. Observe how structured LLM outputs help with classification.
-
-## Limitations
-This exercise does not connect to a live dealership system and does not provide verified warranties, quotes or current market prices. Rerun with a valid Groq API key to check the live behaviour.
+Populate the blank CSV with sample or authorised equipment rows. The graph must not invent rates or bookings when no matching rows exist. FAQ policies are fictional learning examples. Live Groq execution remains unverified.

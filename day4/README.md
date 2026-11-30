@@ -1,37 +1,26 @@
-# Day 4 – AutoMate AI with Google Sheets
+# Day 4 — EventNest AI with Google Sheets
 
-## Aim
-Extend the AutoMate AI automotive assistant with tools that read dealership inventory, estimate loan instalments and store enquiries in a Google Sheet.
+## Objective
+Build a Groq-powered event equipment assistant that reads and writes to Google Sheets using LangChain tools.
 
-## What this task covers
-1. Authenticating Google Sheets in Google Colab using `gspread`.
-2. Creating or reusing a workbook with `Inventory` and `Leads` tabs.
-3. Defining LangChain tools for live inventory lookup, EMI estimation and lead capture.
-4. Running a tool-using agent with Groq's LLM.
-5. Testing the assistant with the scenarios in `test.csv`.
+## Implemented tools
+- `search_equipment`: search available items in a Google Sheet by category, city and daily price.
+- `rental_estimate`: estimate daily equipment hire for multiple units and days.
+- `save_enquiry`: record a customer's event enquiry after explicit consent.
 
-## Sheet layout
-**Inventory:** `vehicle_id,make,model,variant,year,asking_price_inr,fuel_type,transmission,odometer_km,location,status,last_verified_at`
+## Sheet structure
+**Equipment:** `item_id,category,item_name,daily_rate_inr,quantity_available,location,status,last_verified_at`
 
-**Leads:** `lead_id,created_at_utc,customer_name,contact,budget_max_inr,preferred_vehicle,location,notes,consent_confirmed`
+**Enquiries:** `enquiry_id,created_at_utc,customer_name,contact,event_date,equipment_requested,location,notes,consent_confirmed`
 
-Only inventory records with status `AVAILABLE` are included in search results. Populate the Inventory tab with authorised example or dealership data. The program does not generate fake stock records.
+The workbook is called `EventNest AI - Equipment Rental`. Enter fictional or authorised equipment records into the Equipment tab; it starts with headers only.
 
-## Run in Google Colab
-1. Open a notebook and install packages:
-   `!pip -q install -U langchain langchain-groq gspread google-auth`
-2. Upload `task.py` and run it with `%run task.py`.
-3. Add a `GROQ_API_KEY` in **Colab → Secrets**, enable notebook access and approve Google authentication.
-4. Open the workbook link printed by the program; enter some vehicle rows in Inventory.
-5. Ask inventory, EMI and lead-management questions. Use `reset` to forget conversation history or `exit` to stop.
+## Setup
+In Google Colab:
+1. Run `%pip install -U langchain langchain-groq gspread google-auth`.
+2. Set `GROQ_API_KEY` in Colab Secrets and enable access.
+3. Upload `task.py`, then run `%run task.py`.
+4. Authorise Google Sheets and add sample equipment rows.
+5. Try queries in `test.csv`.
 
-## Files
-- `task.py`: Google Sheets connection, three tools, and the interactive AutoMate AI agent
-- `test.csv`: natural-language input examples and the expected behaviour
-
-## Precautions and limitations
-- The agent writes personal contact information only when consent is explicit; test with non-sensitive sample data.
-- A loan EMI is an **estimate**, not a lender quote; actual interest, processing fees and terms may vary.
-- Google account authorisation and external APIs are necessary to execute this project.
-- No messaging, payment, booking or ownership-verification tools are connected.
-- Live API execution has not been verified here; run each test case in your own authorised Colab session.
+The tool produces estimates, not invoices or confirmed reservations. Never input real customer details without authorisation and explicit consent. Live API calls have not been tested.
