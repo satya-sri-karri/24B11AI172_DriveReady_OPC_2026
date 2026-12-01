@@ -1,6 +1,6 @@
 # Drive Ready OPC 2026 — Agentic AI Assignments
 
-This repository contains my day-wise practical work. I built an original example called **EventNest AI**, an event equipment rental and planning assistant, to demonstrate the same Agentic AI concepts covered in the training.
+This repository contains my day-wise practical work. I built an original example called **EventNest AI**, an event equipment rental and planning assistant, to demonstrate the Agentic AI concepts covered in training without reusing the trainer's bakery scenario.
 
 | Day | Topic | EventNest AI exercise |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ This repository contains my day-wise practical work. I built an original example
 | [Day 4](day4/) | Google Sheets, agent tools, calculations and enquiry capture | Equipment inventory and rental estimator |
 | [Day 5](day5/) | PDF RAG, Chroma and thread-specific memory | Event document assistant |
 | [Day 6](day6/) | LangGraph StateGraph and conditional routing | Equipment, FAQ and general specialist nodes |
+| [Day 7](day7/) | VS Code project, role hand-offs, human approval and checkpoints | Sales prepares a rental request, owner approves or rejects, Operations records approvals |
 
 ## Folder structure
 
@@ -20,8 +21,7 @@ day3/ README.md task.py test.csv
 day4/ README.md task.py test.csv
 day5/ README.md task.py test.csv
 day6/ README.md task.py inventory_template.csv test.csv
+day7/ README.md app.py graph.py tools.py requirements.txt .gitignore .env.example test_cases.md
 ```
 
-## Running the assignments
-
-Read each day's README for dependencies, credentials and instructions. Use Google Colab where specified and set API credentials via Colab Secrets or environment variables. Do not commit credentials. Data and policies are examples for learning; there are no real bookings, rentals, rates or guarantees. Live model/API execution must be tested with your own credentials.
+Each day includes instructions and requirements. Use only fictional or authorised data and keep API keys in environment variables, Google Colab Secrets or an ignored local .env file. Examples require live testing with your own credentials. Day 7 records approved *requests*, not confirmed reservations.
