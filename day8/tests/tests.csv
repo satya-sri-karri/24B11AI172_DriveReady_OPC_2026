@@ -1,0 +1,10 @@
+
+test_id,input,expected_result,status
+1,Do you provide delivery?,Sales answers the delivery FAQ,PENDING
+2,What is the projector price?,Sales checks and returns projector price,PENDING
+3,Owner: Write a promotional post for EventNest,Marketing creates a promotional draft,PENDING
+4,Customer requests a complete rental and owner approves,Operations saves rental and generates invoice,PENDING
+5,Customer requests a complete rental and owner rejects,No rental record is saved, PENDING
+6,How many speakers are available?,Sales checks listed speaker inventory,PENDING
+7,What payment methods do you support?,Sales answers the payment FAQ,PENDING
+8,Owner: Create an advertisement for EventNest,Marketing creates an advertisement draft,PENDING
