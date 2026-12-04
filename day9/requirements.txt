@@ -1,0 +1,11 @@
+
+langchain
+langchain-groq
+langgraph
+chromadb
+python-dotenv
+pydantic
+typing_extensions
+python-telegram-bot==22.5
+fastapi
+uvicorn[standard]
